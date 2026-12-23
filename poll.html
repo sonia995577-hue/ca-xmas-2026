@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 圣诞与 2027 元旦 · 出行匿名投票</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    background: #ffffff;
+    color: #222222;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    height: auto;
+    overflow-y: auto;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #222222;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #ffffff;
+    border-bottom: 1px solid #ebebeb;
+  }
+  .top-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #222222;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    white-space: nowrap;
+  }
+  .pill-btn:active { background: #f7f7f7; }
+  .pill-btn.primary {
+    background: #222222;
+    border-color: #222222;
+    color: #ffffff;
+  }
+  .pill-btn.primary:active { background: #000000; }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .hero {
+    margin-bottom: 16px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #008a05;
+    background: #f2fbf2;
+    border: 1px solid #d4f0d5;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .kdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #008a05;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #222222;
+  }
+  .lead {
+    margin: 0;
+    font-size: 14px;
+    color: #6a6a6a;
+    line-height: 1.6;
+  }
+
+  .summary-card {
+    background: #f7f7f7;
+    border: 1px solid #ebebeb;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 16px 0 20px;
+  }
+  .sum-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sum-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+  }
+  .sum-refresh {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ff385c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 4px 0;
+  }
+  .sum-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #484848;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .sum-lbl {
+    color: #6a6a6a;
+    flex-shrink: 0;
+  }
+  .sum-val {
+    color: #222222;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .poll-section {
+    margin-bottom: 20px;
+  }
+  .poll-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 8px;
+    gap: 8px;
+  }
+  .step-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff385c;
+  }
+  .direct-link {
+    font-size: 12px;
+    color: #6a6a6a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .embed-shell {
+    border: 1px solid #ebebeb;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .strawpoll-embed {
+    width: 100%;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  .strawpoll-embed iframe {
+    width: 100%;
+    flex: 1 1 auto;
+    border: 0;
+    display: block;
+    background: #ffffff;
+  }
+
+  .foot-box {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #ebebeb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: #6a6a6a;
+  }
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #222222;
+    color: #222222;
+    font-weight: 600;
+    font-size: 14px;
+    background: #ffffff;
+  }
+  .foot-link:active { background: #f7f7f7; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: #222222;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 50;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <span class="brand">圣诞与元旦 · 匿名投票</span>
+    <div class="top-actions">
+      <button type="button" class="pill-btn primary" id="copyBtn">复制投票链接</button>
+      <a class="pill-btn" href="./">看住处与玩法</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="kdot" aria-hidden="true"></span><span>完全匿名 · 无需登录 · 可随时修改本人投票</span></div>
+    <h1>想什么时间出去、去几天？</h1>
+    <p class="lead">圣诞（12/24 到 27）与元旦（12/31 到 1/3）都在里面，三题均可多选。每题勾完点蓝色 Vote 提交，点 Results 立刻看大家实时票数，不会显示是谁投的。</p>
+  </section>
+
+  <section class="summary-card" aria-live="polite">
+    <div class="sum-head">
+      <span class="sum-title" id="sumTitle">实时汇总（正在加载）</span>
+      <button type="button" class="sum-refresh" id="refreshBtn">刷新实时结果</button>
+    </div>
+    <div class="sum-rows" id="sumRows">
+      <div class="sum-row"><span class="sum-lbl">时间最高票</span><span class="sum-val" id="topTime">等待第一位投票</span></div>
+      <div class="sum-row"><span class="sum-lbl">天数最高票</span><span class="sum-val" id="topDays">等待第一位投票</span></div>
+      <div class="sum-row"><span class="sum-lbl">方向最高票</span><span class="sum-val" id="topWhere">等待第一位投票</span></div>
+    </div>
+  </section>
+
+  <section class="poll-section">
+    <div class="poll-meta">
+      <span class="step-tag">必投 · 第 1 / 3 题</span>
+      <a class="direct-link" href="https://strawpoll.com/kogjRQABPg6" target="_blank" rel="noopener">独立页面打开</a>
+    </div>
+    <div class="embed-shell">
+      <div class="strawpoll-embed" id="strawpoll_kogjRQABPg6" style="height:640px;">
+        <iframe title="1. 想什么时间出去？（圣诞 + 元旦 · 可多选）" id="strawpoll_iframe_kogjRQABPg6" src="https://strawpoll.com/embed/kogjRQABPg6" frameborder="0" allowfullscreen allowtransparency>加载投票中...</iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="poll-section">
+    <div class="poll-meta">
+      <span class="step-tag">必投 · 第 2 / 3 题</span>
+      <a class="direct-link" href="https://strawpoll.com/GJn44K8X3nz" target="_blank" rel="noopener">独立页面打开</a>
+    </div>
+    <div class="embed-shell">
+      <div class="strawpoll-embed" id="strawpoll_GJn44K8X3nz" style="height:500px;">
+        <iframe title="2. 想去几天 / 住几晚？（可多选）" id="strawpoll_iframe_GJn44K8X3nz" src="https://strawpoll.com/embed/GJn44K8X3nz" frameborder="0" allowfullscreen allowtransparency>加载投票中...</iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="poll-section">
+    <div class="poll-meta">
+      <span class="step-tag">选投 · 第 3 / 3 题</span>
+      <a class="direct-link" href="https://strawpoll.com/1MnwkBewMn7" target="_blank" rel="noopener">独立页面打开</a>
+    </div>
+    <div class="embed-shell">
+      <div class="strawpoll-embed" id="strawpoll_1MnwkBewMn7" style="height:500px;">
+        <iframe title="3. 更偏向哪个方向？（选投 · 可多选）" id="strawpoll_iframe_1MnwkBewMn7" src="https://strawpoll.com/embed/1MnwkBewMn7" frameborder="0" allowfullscreen allowtransparency>加载投票中...</iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-box">
+    <div>同一 Wi-Fi 下多台手机都可以各自匿名投，互不冲突；想改选项时直接在同一台手机上重新点 Update vote 即可。</div>
+    <a class="foot-link" href="./">顺便看看 32 套候选住处与圣诞玩法</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const POLLS = [
+  { key: "time", id: "kogjRQABPg6", el: "topTime" },
+  { key: "days", id: "GJn44K8X3nz", el: "topDays" },
+  { key: "where", id: "1MnwkBewMn7", el: "topWhere" },
+];
+
+function getAnonSessionToken() {
+  let tok = null;
+  try { tok = localStorage.getItem("strawpoll:session_token"); } catch (e) {}
+  if (!tok) {
+    if (window.crypto && crypto.randomUUID) {
+      tok = crypto.randomUUID();
+    } else {
+      tok = "anon-" + Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    try { localStorage.setItem("strawpoll:session_token", tok); } catch (e) {}
+  }
+  return tok;
+}
+
+window.addEventListener("message", (e) => {
+  if (!e.data || !e.data.type) return;
+  if (e.data.type === "strawpoll_resize" && e.data.id) {
+    const box = document.getElementById("strawpoll_" + e.data.id);
+    if (box && e.data.value) {
+      box.style.height = (Number(e.data.value) + 16) + "px";
+    }
+    setTimeout(refreshSummary, 800);
+  } else if (e.data.type === "strawpoll_request_session_token" && e.data.id) {
+    const iframe = document.getElementById("strawpoll_iframe_" + e.data.id);
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({
+        type: "strawpoll_return_session_token",
+        value: getAnonSessionToken()
+      }, "*");
+    }
+  }
+});
+
+function summarizePoll(data) {
+  const n = data.participant_count || 0;
+  const opts = (data.poll_options || []).slice().sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0));
+  if (!n || !opts.length || !(opts[0].vote_count > 0)) {
+    return { n: 0, text: "暂无人投票" };
+  }
+  const topCnt = opts[0].vote_count;
+  const winners = opts.filter(o => o.vote_count === topCnt).map(o => o.value.split("（")[0]);
+  const label = winners.slice(0, 2).join(" / ") + (winners.length > 2 ? " 等" : "");
+  return { n, text: label + "（" + topCnt + " 票）" };
+}
+
+async function refreshSummary() {
+  const titleEl = document.getElementById("sumTitle");
+  try {
+    const results = await Promise.all(POLLS.map(async (p) => {
+      const r = await fetch("https://api.strawpoll.com/v3/polls/" + p.id + "/results", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return { p, data: await r.json() };
+    }));
+    let maxP = 0;
+    results.forEach(({ p, data }) => {
+      const s = summarizePoll(data);
+      if (s.n > maxP) maxP = s.n;
+      document.getElementById(p.el).textContent = s.text;
+    });
+    titleEl.textContent = maxP > 0 ? ("实时汇总 · 已有 " + maxP + " 人匿名参与") : "实时汇总 · 等待大家投票";
+  } catch (err) {
+    titleEl.textContent = "实时汇总 · 点下方各题 Results 查看";
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+document.getElementById("refreshBtn").addEventListener("click", () => {
+  refreshSummary();
+  showToast("已刷新实时结果");
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const shareUrl = window.location.href.split("#")[0];
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    showToast("已复制链接，可直接发群里");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = shareUrl;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("已复制链接，可直接发群里");
+  }
+});
+
+refreshSummary();
+</script>
+</body>
+</html>
